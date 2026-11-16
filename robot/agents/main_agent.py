@@ -21,7 +21,10 @@ from robot.agents.models import deepseek_model, minimax_model_M3
 from robot.agents.model_middleware import get_model_middleware
 from robot.agents.model_context import Context
 
+# 工具导入
+from robot.agent_tools.mcp_server_tools import QwMcp
 from robot.agent_tools.ordinary_tool import internet_search, get_current_date, fetch_internet_content
+from robot.agent_tools.output_tools import export_erp_data_to_excel, send_email, merge_tables_files
 from robot.agent_tools.erp_tools import (
     get_inventory_data,
     get_warehouse_info,
@@ -32,8 +35,6 @@ from robot.agent_tools.erp_tools import (
     get_store_goods_retail_info,
     get_inventory_audit_summary_data,
 )
-from robot.agent_tools.output_tools import export_erp_data_to_excel, send_email, merge_tables_files
-from robot.agent_tools.mcp_server_tools import QwMcp
 
 _SYS_MESSAGE_PATH = Path(FilePath.ROOT_PATH) / \
     "robot" / "workspace" / "sys_message.md"
@@ -86,6 +87,13 @@ async def build_agent(*, checkpointer: AsyncPostgresSaver, store: AsyncPostgresS
     ]
     tools = [internet_search, get_current_date, fetch_internet_content, export_erp_data_to_excel, send_email, merge_tables_files, *mcp_tools, *erp_tools]
 
+    # 人工审查工具列表
+    interrupt_on = {
+        "internet_search": True,
+        "fetch_internet_content": True,
+        "send_email": True,
+        }
+
     sys_message = _SYS_MESSAGE_PATH.read_text(encoding="utf-8")
     system_prompt = SystemMessage(content=sys_message)
 
@@ -101,7 +109,7 @@ async def build_agent(*, checkpointer: AsyncPostgresSaver, store: AsyncPostgresS
         tools=tools,
         middleware=middleware,
         context_schema=Context,
-        interrupt_on={"internet_search": True, "fetch_internet_content": True}
+        interrupt_on=interrupt_on
     )
     return agent
 

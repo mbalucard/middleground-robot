@@ -1,6 +1,6 @@
 """
 搜索引擎
-    - search: 搜索接口
+    - DeepSeekSearchEngine: 搜索接口
 """
 
 
