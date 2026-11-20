@@ -88,7 +88,7 @@ async def main() -> None:
                                 "headers": {"req_id": req_id},
                                 "body": {
                                     "msgtype": "text",
-                                    "text": {"content": "您好！我是智能助手。"},
+                                    "text": {"content": "您好！我是智能助手Dawn-Bot。"},
                                 },
                             },
                         )
