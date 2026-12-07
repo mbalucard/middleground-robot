@@ -39,7 +39,8 @@ async def get_auth_data(username: str, password: str) -> dict:
         return data
     else:
         auth = await get_authorization(username, password)
-        await r.set(key, json.dumps(auth), ex=auth['auth']['expires_in'])
+        if auth.get('auth'):
+            await r.set(key, json.dumps(auth), ex=auth['auth']['expires_in'])
         return auth
 
 

@@ -68,6 +68,17 @@ async def get_authorization(username: str, password: str) -> dict:
     """
 
     response = await log_in(username, password)
+    # 如果登录失败，返回错误信息
+    if response.get('code'):
+        result = {
+            "auth": None,
+            "currentStatus": None,
+            "resource": None,
+            "employee": None,
+            "message": response.get('msg')
+        }
+        return result
+    # 如果登录成功，返回授权信息
     authorization = response.get("token_type")+" "+response.get("access_token")
     auth = {
         "authorization": authorization,
@@ -102,7 +113,7 @@ async def get_authorization(username: str, password: str) -> dict:
         }
     else:
         employee = None
-        
+    # 返回结果
     result = {
         "auth": auth,
         "currentStatus": current_status,

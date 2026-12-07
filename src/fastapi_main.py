@@ -11,11 +11,12 @@ from robot.tools.session_redis import SessionRedis
 from utils.redis_link import RedisManager
 from utils.api_utils.db_models import init_db
 from utils.db_link import PostgresServer
+from utils.logger_manager import LoggerManager
 
 from src.routes.agent_interactive import router as agent_interactive_router
 from src.routes.session_management import router as session_management_router
 from src.routes.memory_management import router as memory_management_router
-from utils.logger_manager import LoggerManager
+
 
 logger = LoggerManager.get_logger(name='fastapi_main')
 
