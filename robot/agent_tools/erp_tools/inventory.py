@@ -1,6 +1,7 @@
 """
 库存信息工具
     - get_inventory_details: 获取商品库存明细
+    - get_inventory_audit_summary_data
 """
 
 from langchain.tools import tool, ToolRuntime
